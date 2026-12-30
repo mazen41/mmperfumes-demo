@@ -56,3 +56,12 @@ html,body{overflow-x:clip;max-width:100%}
 .heroShelf{max-width:100%;overflow:hidden}
 @media(max-width:900px){.bottleWrap.big{width:31vw;max-width:110px;height:52vw;max-height:190px}.big .glass{width:22vw;max-width:76px;height:32vw;max-height:112px}}
 @media(max-width:420px){.topbar{letter-spacing:.04em;font-size:10px}.stats{flex-wrap:wrap}}
+
+/* QA 2026-12-30: phone tap targets + WhatsApp float clearance */
+.topbar{align-items:center}.topbar button{min-height:40px;padding:6px 14px}
+.bGrid a,footer a{display:inline-flex;align-items:center;min-height:44px}
+.bGrid button,.cartBtn,.add,.ghost{min-height:44px}
+.qty button{width:40px;height:40px}
+.x{width:44px;height:44px}
+input,select{min-height:44px;font-size:16px}
+footer{padding-bottom:104px}

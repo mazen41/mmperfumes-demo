@@ -38,6 +38,8 @@ const T={
  ar:{dir:"rtl",tag:"كل البراندات العالمية · بأفضل الأسعار",h1:"مكتبة العطور",sub:"١٦٬٦٩٤ بوست كانوا هم الكتالوج. دلوقتي دوّري فيه زي الفهرس — بالعيلة، بالنوتة، بالمناسبة، وبالفرع اللي عنده العطر فعلًا.",search:"دوّري بالاسم أو البراند أو النوتة… (عود، فانيليا، كايالي)",all:"الكل",family:"العيلة",occasion:"المناسبة",branch:"متوفر في فرع",note:"النوتة",sort:"ترتيب",featured:"ترتيب الفهرس",low:"السعر ↑",high:"السعر ↓",add:"ضيفي للسلة",in:"متوفر",out:"خلص هنا",demo:"أسعار تجريبية ≈ تقريبية بالجنيه · زجاجات مرسومة للعرض مش صور البراند · مخزون تجريبي",cart:"السلة",checkout:"إتمام الطلب",empty:"سلتك فاضية.",total:"الإجمالي",delivery:"التوصيل",free:"مجاني فوق ٣٬٠٠٠ جنيه",notes:"هرم النوتات",top:"المقدمة",heart:"القلب",base:"القاعدة",branches:"أربعة فروع",wa:"طلبات واتساب",lib:"الفهرس",results:"عطر",name:"الاسم بالكامل",email:"الإيميل",phone:"الموبايل / واتساب",address:"العنوان",city:"المدينة / المحافظة",landmark:"علامة مميزة / ملحوظة موقع",pay:"الدفع",cod:"كاش عند الاستلام",vc:"فودافون كاش",ip:"إنستاباي",card:"كارت (تجريبي)",method:"الاستلام",del:"توصيل للبيت",pick:"استلام من الفرع",place:"تأكيد الطلب",confirm:"تم تأكيد الطلب",orderNo:"رقم الطلب",again:"كمّلي تصفح",required:"املي الاسم والموبايل والعنوان والمدينة.",subtotal:"المجموع الفرعي",fee:"مصاريف التوصيل",toggle:"English"}
 };
 const fmt=n=>n.toLocaleString("en-EG")+" EGP";
+// Arabic search terms for the (English) notes, so عود/فانيليا/مسك find what oud/vanilla/musk find
+const NOTE_AR={Pistachio:"فستق بيستاشيو",Bergamot:"برغموت",Gelato:"جيلاتو",Peony:"بيوني فاوانيا",Tonka:"تونكا",Sandalwood:"صندل خشب الصندل","Vanilla orchid":"فانيليا فانيلا",Jasmine:"ياسمين","Brown sugar":"سكر بني",Amber:"عنبر",Musk:"مسك",Saffron:"زعفران",Pear:"كمثرى",Oud:"عود",Rose:"ورد",Cherry:"كرز شيري",Wheat:"قمح",Davana:"دافانا",Cedar:"أرز خشب الأرز",Lavender:"لافندر خزامى",Mandarin:"ماندارين يوسفي","Orange blossom":"زهر البرتقال",Coconut:"جوز الهند كوكو",Peach:"خوخ",Tiare:"تياري",Ylang:"يلانج",Vanilla:"فانيليا فانيلا",Tobacco:"تبغ توباكو",Spices:"توابل",Leather:"جلد",Woods:"أخشاب خشب",Citrus:"حمضيات",Mint:"نعناع",Amberwood:"أمبر وود","Green leaves":"أوراق خضراء",Orange:"برتقال","Black pepper":"فلفل أسود",Iris:"سوسن آيريس",Vetiver:"فيتيفر",Plum:"برقوق",Berries:"توت",Violet:"بنفسج",Patchouli:"باتشولي",Aldehydes:"ألدهيدات","White musk":"مسك أبيض",Marshmallow:"مارشميلو",Fruits:"فواكه",Flowers:"زهور",Incense:"بخور","Vanilla musk":"فانيليا مسك",Apple:"تفاح",Birch:"بتولا",Oakmoss:"طحلب البلوط",Tolu:"تولو","Tolu balsam":"بلسم تولو",Styrax:"ستيراكس"};
 
 export default function Page(){
  const [lang,setLang]=useState("ar"); const t=T[lang]; const ar=lang==="ar";
@@ -48,7 +50,7 @@ export default function Page(){
  const fams=[...new Set(P.map(p=>ar?p.famAr:p.fam))], occs=[...new Set(P.flatMap(p=>(ar?p.occAr:p.occ).split(" / ")))];
  const notes=[...new Set(P.flatMap(p=>[...p.top,...p.heart,...p.base]))].sort();
  let list=P.filter(p=>{
-   const hay=(p.en+p.ar+p.brand+p.top.join()+p.heart.join()+p.base.join()).toLowerCase();
+   const hay=(p.en+" "+p.ar+" "+p.brand+" "+p.fam+" "+p.famAr+" "+p.occ+" "+p.occAr+" "+[...p.top,...p.heart,...p.base].join(" ")+" "+[...p.top,...p.heart,...p.base].map(n=>NOTE_AR[n]||"").join(" ")).toLowerCase();
    return (!q||hay.includes(q.toLowerCase()))&&(!fam||(ar?p.famAr:p.fam)===fam)&&(!occ||(ar?p.occAr:p.occ).includes(occ))&&(!note||[...p.top,...p.heart,...p.base].includes(note))&&p.stock[branch]>0;
  });
  if(sort==="low")list=[...list].sort((a,b)=>a.price-b.price); if(sort==="high")list=[...list].sort((a,b)=>b.price-a.price);
